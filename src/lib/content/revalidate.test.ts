@@ -139,7 +139,7 @@ describe('signed revalidation', () => {
     ).toBe(409)
     expect(o.preflight).not.toHaveBeenCalled()
   })
-  it.each([
+  it.each<[Error, number]>([
     [new MediaChanged(), 409],
     [
       new SnapshotRejected('e'.repeat(40), [
